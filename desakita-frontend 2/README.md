@@ -22,6 +22,8 @@ npm run preview
 
 ## Akun demo
 
+Panduan lengkap cara masuk per role ada di [`docs/AKSES-ROLE.md`](docs/AKSES-ROLE.md).
+
 Halaman login dapat memakai akun demo berikut, atau langsung klik tombol "masuk cepat" per peran tanpa perlu daftar:
 
 | Peran | Email | Kata sandi |
