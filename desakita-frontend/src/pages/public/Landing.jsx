@@ -2,14 +2,11 @@ import { Link } from 'react-router-dom'
 import {
   ArrowRight,
   ArrowUpRight,
-  CalendarDays,
-  CheckCircle2,
   ChevronRight,
   FileText,
   MapPin,
   MessageSquareWarning,
   ShieldCheck,
-  Store,
   Wallet,
 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
@@ -19,31 +16,25 @@ import { dateLong, number, rupiah } from '../../lib/format'
 
 const services = [
   {
-    number: '01',
     title: 'Administrasi surat',
     description:
-      'Ajukan SKU, SKD, atau SKTM dari rumah. Pantau status dan unduh surat setelah ditandatangani Kepala Desa.',
-    image: '/images/village-office.jpg',
+      'Ajukan SKU, SKD, atau SKTM secara online dan unduh surat setelah ditandatangani.',
     to: '/login?next=/warga/layanan',
     cta: 'Mulai pengajuan',
     icon: FileText,
   },
   {
-    number: '02',
     title: 'Aspirasi & pengaduan',
     description:
-      'Laporkan jalan rusak, sampah, atau layanan desa. Setiap laporan tercatat dan mendapat tanggapan resmi.',
-    image: '/images/news-gotong-royong.jpg',
+      'Laporkan jalan rusak, sampah, atau layanan desa dan pantau tanggapannya.',
     to: '/login?next=/warga/laporan',
     cta: 'Sampaikan aspirasi',
     icon: MessageSquareWarning,
   },
   {
-    number: '03',
     title: 'Transparansi anggaran',
     description:
-      'Lihat pendapatan, belanja, dan realisasi APBDes tahun berjalan. Tidak perlu meminta salinan ke kantor desa.',
-    image: '/images/news-coordination.jpg',
+      'Lihat pendapatan, belanja, dan realisasi APBDes tahun berjalan.',
     to: '/transparansi',
     cta: 'Buka laporan',
     icon: Wallet,
@@ -85,73 +76,25 @@ export default function Landing() {
         <div className="hero-shade" aria-hidden="true" />
         <div className="container hero-inner">
           <div className="hero-copy">
-            <span className="hero-kicker">
-              <span className="hero-kicker-dot" aria-hidden="true" />
-              Portal Resmi Desa Tanjung Beringin · Kabupaten Dairi
-            </span>
-            <h1>
-              Desa yang terhubung,
-              <br />
-              <em>layanan yang dekat.</em>
-            </h1>
+            <p className="hero-kicker">Desa Tanjung Beringin, Kabupaten Dairi</p>
+            <h1>Portal Desa Tanjung Beringin</h1>
             <p>
-              Ajukan surat, sampaikan aspirasi, pantau anggaran desa, dan dukung
-              UMKM lokal dalam satu tempat. Tanpa harus bolak-balik ke kantor
-              desa.
+              Ajukan surat, sampaikan aspirasi, dan lihat informasi desa tanpa
+              harus ke kantor.
             </p>
             <div className="hero-actions">
               <Link
                 to={user ? '/warga/layanan' : '/login?next=/warga/layanan'}
                 className="btn btn-light btn-lg"
               >
-                Ajukan layanan
+                Ajukan surat
                 <ArrowRight size={17} />
               </Link>
               <Link to="/katalog" className="btn btn-outline-light btn-lg">
-                Jelajahi UMKM
+                Lihat UMKM
               </Link>
-            </div>
-            <div className="hero-proof">
-              <div className="hero-avatars" aria-hidden="true">
-                <span>BS</span>
-                <span>RS</span>
-                <span>MG</span>
-                <span>TS</span>
-              </div>
-              <p>
-                <strong>{number(village.stats.population)} warga</strong> sudah
-                terlayani melalui portal desa.
-              </p>
             </div>
           </div>
-
-          <aside className="hero-agenda-card">
-            <div className="hero-agenda-head">
-              <span>
-                <CalendarDays size={16} /> Agenda terdekat
-              </span>
-              <Link to="/agenda">Semua agenda</Link>
-            </div>
-            {upcoming.slice(0, 2).map((item) => (
-              <Link to="/agenda" className="hero-agenda-item" key={item.id}>
-                <div className="hero-date">
-                  <strong>{item.date.slice(8, 10)}</strong>
-                  <span>
-                    {new Intl.DateTimeFormat('id-ID', { month: 'short' }).format(
-                      new Date(`${item.date}T00:00:00`),
-                    )}
-                  </span>
-                </div>
-                <div>
-                  <strong>{item.title}</strong>
-                  <small>
-                    {item.time} · {item.location}
-                  </small>
-                </div>
-                <ChevronRight size={16} />
-              </Link>
-            ))}
-          </aside>
         </div>
 
         <div className="container hero-stats-wrap">
@@ -184,23 +127,15 @@ export default function Landing() {
         <div className="container">
           <div className="section-head">
             <div>
-              <span className="eyebrow">Satu pintu</span>
-              <h2>Layanan yang paling sering dibutuhkan warga</h2>
+              <h2>Layanan Administrasi</h2>
             </div>
-            <p>
-              Semua layanan administrasi desa tidak dipungut biaya. Siapkan
-              dokumen yang diminta, lalu pantau prosesnya dari dashboard.
-            </p>
+            <p>Semua layanan desa gratis. Siapkan berkas, lalu pantau prosesnya.</p>
           </div>
           <div className="service-grid">
             {services.map((service) => {
               const Icon = service.icon
               return (
-                <Link to={service.to} className="service-card" key={service.number}>
-                  <div className="service-image">
-                    <img src={service.image} alt="" loading="lazy" />
-                    <span>{service.number}</span>
-                  </div>
+                <Link to={service.to} className="service-card" key={service.title}>
                   <div className="service-body">
                     <span className="service-icon">
                       <Icon size={18} />
@@ -222,11 +157,10 @@ export default function Landing() {
         <div className="container">
           <div className="section-head section-head-row">
             <div>
-              <span className="eyebrow">Kabar desa</span>
-              <h2>Yang sedang terjadi di Tanjung Beringin</h2>
+              <h2>Berita & Pengumuman</h2>
             </div>
             <Link to="/berita" className="text-link">
-              Lihat semua berita <ArrowRight size={15} />
+              Lihat semua <ArrowRight size={15} />
             </Link>
           </div>
 
@@ -273,11 +207,10 @@ export default function Landing() {
           <div className="agenda-panel">
             <div className="section-head section-head-tight">
               <div>
-                <span className="eyebrow">Agenda</span>
-                <h2>Jadwal kegiatan desa</h2>
+                <h2>Agenda Desa</h2>
               </div>
               <Link to="/agenda" className="text-link">
-                Kalender lengkap <ArrowRight size={15} />
+                Semua agenda <ArrowRight size={15} />
               </Link>
             </div>
             <div className="agenda-list">
@@ -309,8 +242,7 @@ export default function Landing() {
           <div className="umkm-panel">
             <div className="section-head section-head-tight">
               <div>
-                <span className="eyebrow">UMKM pilihan</span>
-                <h2>Produk warga, kualitas lokal</h2>
+                <h2>UMKM Pilihan</h2>
               </div>
               <Link to="/katalog" className="text-link">
                 Semua UMKM <ArrowRight size={15} />
@@ -341,13 +273,11 @@ export default function Landing() {
       <section className="budget-band">
         <div className="container budget-band-inner">
           <div className="budget-band-copy">
-            <span className="eyebrow eyebrow-light">Transparansi</span>
-            <h2>Uang desa, terbuka untuk diperiksa.</h2>
+            <h2>Transparansi APBDes {budget?.period}</h2>
             <p>
-              Ringkasan APBDes {budget?.period} mencatat pendapatan{' '}
-              <strong>{rupiah(budget?.totalPendapatan, true)}</strong> dan belanja{' '}
-              <strong>{rupiah(budget?.totalBelanja, true)}</strong>. Realisasi
-              belanja saat ini {budgetPercent}%.
+              Pendapatan <strong>{rupiah(budget?.totalPendapatan, true)}</strong>,
+              belanja <strong>{rupiah(budget?.totalBelanja, true)}</strong>.
+              Realisasi belanja {budgetPercent}%.
             </p>
             <Link to="/transparansi" className="btn btn-light">
               Lihat rincian APBDes <ArrowRight size={16} />
@@ -383,64 +313,6 @@ export default function Landing() {
         </div>
       </section>
 
-      <section className="section section-cream" id="tentang">
-        <div className="container about-grid">
-          <div className="about-photo">
-            <img src="/images/village-office.jpg" alt="Kantor Desa Tanjung Beringin" loading="lazy" />
-            <div className="about-photo-caption">
-              <span>Kantor Desa Tanjung Beringin</span>
-              <strong>Kabupaten Dairi, Sumatera Utara</strong>
-            </div>
-          </div>
-          <div className="about-copy">
-            <span className="eyebrow">Tentang desa</span>
-            <h2>Desa kecil di tepi Danau Toba, dengan urusan yang tidak kecil.</h2>
-            <p>
-              Tanjung Beringin adalah desa pertanian di Kabupaten Dairi. Sebagian
-              besar warga menggantungkan hidup dari kopi, jeruk, padi, dan usaha
-              rumahan. Kami percaya pelayanan publik yang rapi dimulai dari data
-              yang benar dan informasi yang terbuka.
-            </p>
-            <ul className="check-list">
-              <li>
-                <CheckCircle2 size={18} /> {number(village.stats.aparatur)} aparatur
-                desa melayani {number(village.stats.families)} kepala keluarga.
-              </li>
-              <li>
-                <CheckCircle2 size={18} /> {number(village.stats.umkm)} UMKM terdata,
-                dari kopi sangrai hingga anyaman bambu.
-              </li>
-              <li>
-                <CheckCircle2 size={18} /> Laporan APBDes dipublikasikan setiap
-                periode anggaran.
-              </li>
-            </ul>
-            <Link to="/tentang" className="btn btn-primary">
-              Profil lengkap desa <ArrowRight size={16} />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="home-cta">
-        <div className="container home-cta-inner">
-          <div>
-            <span className="eyebrow eyebrow-light">Mulai dari sini</span>
-            <h2>Ada urusan administrasi? Tidak perlu antre pagi-pagi.</h2>
-          </div>
-          <div className="home-cta-actions">
-            <Link
-              to={user ? '/warga/layanan' : '/login?next=/warga/layanan'}
-              className="btn btn-light btn-lg"
-            >
-              Ajukan surat sekarang <ArrowRight size={17} />
-            </Link>
-            <Link to="/register" className="btn btn-outline-light btn-lg">
-              Buat akun warga
-            </Link>
-          </div>
-        </div>
-      </section>
     </div>
   )
 }

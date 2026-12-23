@@ -86,8 +86,6 @@ export default function PemerintahPenduduk() {
     <div className="page-stack">
       <section className="page-intro">
         <div>
-          <span className="eyebrow">Kependudukan</span>
-          <h2>Data Penduduk</h2>
           <p>
             Basis data kependudukan desa untuk keperluan pelayanan administrasi.
             Perubahan data hanya dilakukan oleh Staf Desa atau Admin Website.

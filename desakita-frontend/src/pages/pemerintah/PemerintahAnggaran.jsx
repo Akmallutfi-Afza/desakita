@@ -122,8 +122,6 @@ export default function PemerintahAnggaran() {
     <div className="page-stack">
       <section className="page-intro">
         <div>
-          <span className="eyebrow">Keuangan desa</span>
-          <h2>Transparansi Anggaran</h2>
           <p>
             {user.role === 'admin'
               ? 'Lengkapi rincian pendapatan dan belanja, simpan sebagai draf, lalu ajukan publikasi kepada Kepala Desa.'

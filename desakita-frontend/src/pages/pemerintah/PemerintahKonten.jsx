@@ -106,8 +106,6 @@ export default function PemerintahKonten() {
     <div className="page-stack">
       <section className="page-intro">
         <div>
-          <span className="eyebrow">Informasi publik</span>
-          <h2>Konten & Profil Desa</h2>
           <p>
             Kelola berita, pengumuman, dan agenda yang tampil di halaman publik.
             Hanya konten berstatus Terbit yang dapat dibaca warga.

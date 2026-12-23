@@ -5,8 +5,6 @@ import {
   BadgeCheck,
   BarChart3,
   ChevronRight,
-  Clock,
-  MessageCircle,
   Package,
   Plus,
   ShoppingBag,
@@ -79,8 +77,7 @@ export default function UmkmDashboard() {
           <h2>Selamat datang, {user.name.split(' ')[0]}.</h2>
           <p>
             Toko <strong>{business.name}</strong> menerima {newOrders.length} pesanan
-            yang perlu diproses dan {unreadChats.length} pesan pembeli yang belum
-            dibaca.
+            baru dan {unreadChats.length} pesan belum dibaca.
           </p>
           <div className="welcome-actions">
             <Link to="/umkm/produk" className="btn btn-light">
@@ -89,26 +86,6 @@ export default function UmkmDashboard() {
             <Link to="/umkm/pesanan" className="btn btn-outline-light">
               Lihat pesanan <ArrowRight size={15} />
             </Link>
-          </div>
-        </div>
-        <div className="welcome-side">
-          <div className="welcome-side-item">
-            <span>
-              <ShoppingBag size={17} /> Pesanan baru
-            </span>
-            <strong>{newOrders.length}</strong>
-          </div>
-          <div className="welcome-side-item">
-            <span>
-              <MessageCircle size={17} /> Pesan belum dibaca
-            </span>
-            <strong>{unreadChats.length}</strong>
-          </div>
-          <div className="welcome-side-item">
-            <span>
-              <Package size={17} /> Stok menipis
-            </span>
-            <strong>{lowStock.length + outOfStock.length}</strong>
           </div>
         </div>
       </section>
@@ -153,7 +130,6 @@ export default function UmkmDashboard() {
           <section className="panel">
             <div className="panel-head">
               <div>
-                <span className="eyebrow">Pesanan</span>
                 <h2>Pesanan terbaru</h2>
               </div>
               <Link to="/umkm/pesanan" className="text-link">
@@ -213,7 +189,6 @@ export default function UmkmDashboard() {
           <section className="panel">
             <div className="panel-head">
               <div>
-                <span className="eyebrow">Performa</span>
                 <h2>Produk paling laku</h2>
               </div>
               <Link to="/umkm/laporan" className="text-link">
@@ -253,7 +228,6 @@ export default function UmkmDashboard() {
           <section className="panel">
             <div className="panel-head">
               <div>
-                <span className="eyebrow">Toko</span>
                 <h2>Profil bisnis</h2>
               </div>
               <Link to="/umkm/profil" className="icon-link" aria-label="Ubah profil">
@@ -294,7 +268,6 @@ export default function UmkmDashboard() {
           <section className="panel">
             <div className="panel-head">
               <div>
-                <span className="eyebrow">Stok</span>
                 <h2>Perlu segera diisi</h2>
               </div>
               <Link to="/umkm/produk" className="text-link">
@@ -325,7 +298,7 @@ export default function UmkmDashboard() {
             <div className="help-card-icon">
               <Store size={20} />
             </div>
-            <h3>Jualan makin mudah</h3>
+            <h3>Katalog publik</h3>
             <p>
               Produk yang aktif akan tampil di katalog publik setelah usaha Anda
               terverifikasi oleh Admin Website.

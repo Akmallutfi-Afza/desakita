@@ -6,8 +6,6 @@ import {
   CheckCircle2,
   ChevronRight,
   Clock,
-  FileCheck2,
-  FileClock,
   FileText,
   MapPin,
   MessageSquareWarning,
@@ -86,26 +84,6 @@ export default function PemerintahDashboard() {
             </Link>
           </div>
         </div>
-        <div className="welcome-side">
-          <div className="welcome-side-item">
-            <span>
-              <FileClock size={17} /> Menunggu verifikasi
-            </span>
-            <strong>{pendingRequests.length}</strong>
-          </div>
-          <div className="welcome-side-item">
-            <span>
-              <FileCheck2 size={17} /> Menunggu tanda tangan
-            </span>
-            <strong>{verifiedRequests.length}</strong>
-          </div>
-          <div className="welcome-side-item">
-            <span>
-              <MessageSquareWarning size={17} /> Laporan terbuka
-            </span>
-            <strong>{openReports.length}</strong>
-          </div>
-        </div>
       </section>
 
       <div className="summary-grid summary-grid-4">
@@ -148,7 +126,6 @@ export default function PemerintahDashboard() {
           <section className="panel">
             <div className="panel-head">
               <div>
-                <span className="eyebrow">Layanan surat</span>
                 <h2>Pengajuan terbaru</h2>
               </div>
               <Link to="/pemerintah/layanan" className="text-link">
@@ -203,7 +180,6 @@ export default function PemerintahDashboard() {
           <section className="panel">
             <div className="panel-head">
               <div>
-                <span className="eyebrow">Aspirasi warga</span>
                 <h2>Laporan yang perlu ditindaklanjuti</h2>
               </div>
               <Link to="/pemerintah/laporan" className="text-link">
@@ -262,7 +238,6 @@ export default function PemerintahDashboard() {
           <section className="panel">
             <div className="panel-head">
               <div>
-                <span className="eyebrow">Keuangan desa</span>
                 <h2>Realisasi APBDes {budget.period}</h2>
               </div>
               <Link to="/pemerintah/anggaran" className="icon-link" aria-label="Buka anggaran">
@@ -296,7 +271,6 @@ export default function PemerintahDashboard() {
           <section className="panel">
             <div className="panel-head">
               <div>
-                <span className="eyebrow">UMKM</span>
                 <h2>Menunggu verifikasi</h2>
               </div>
               <Link to="/pemerintah/umkm" className="text-link">
@@ -326,7 +300,6 @@ export default function PemerintahDashboard() {
           <section className="panel">
             <div className="panel-head">
               <div>
-                <span className="eyebrow">Agenda</span>
                 <h2>Kegiatan terdekat</h2>
               </div>
               <Link to="/agenda" className="icon-link" aria-label="Lihat agenda">

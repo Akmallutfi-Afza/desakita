@@ -117,8 +117,7 @@ export default function BusinessDetail() {
         <div className="container business-layout">
           <div className="business-main">
             <div className="panel">
-              <span className="eyebrow">Tentang usaha</span>
-              <h2>Produk lokal, dikelola warga sendiri</h2>
+              <h2>Tentang usaha</h2>
               <p className="business-description">{business.description}</p>
               <div className="business-facts">
                 <div>
@@ -143,7 +142,6 @@ export default function BusinessDetail() {
             <div className="business-products">
               <div className="section-head section-head-tight">
                 <div>
-                  <span className="eyebrow">Produk</span>
                   <h2>{products.length ? `${products.length} produk tersedia` : 'Belum ada produk'}</h2>
                 </div>
               </div>
@@ -190,7 +188,7 @@ export default function BusinessDetail() {
 
           <aside className="business-aside">
             <div className="aside-card">
-              <span className="eyebrow">Kontak & jam buka</span>
+              <h3>Kontak</h3>
               <div className="contact-row">
                 <MessageCircle size={17} />
                 <div>
@@ -223,7 +221,7 @@ export default function BusinessDetail() {
             </div>
 
             <div className="aside-card">
-              <span className="eyebrow">Jam operasional</span>
+              <h3>Jam operasional</h3>
               <div className="hours-list">
                 {business.hours.map((item) => (
                   <div key={item.day}>
@@ -238,7 +236,7 @@ export default function BusinessDetail() {
 
             {related.length > 0 && (
               <div className="aside-card">
-                <span className="eyebrow">UMKM serupa</span>
+                <h3>UMKM serupa</h3>
                 {related.map((item) => (
                   <Link to={`/katalog/${item.id}`} className="aside-business" key={item.id}>
                     <img src={item.image} alt="" loading="lazy" />

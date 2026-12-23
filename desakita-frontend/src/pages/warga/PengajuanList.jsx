@@ -67,11 +67,9 @@ export default function PengajuanList() {
     <div className="page-stack">
       <section className="page-intro">
         <div>
-          <span className="eyebrow">Lacak pengajuan</span>
-          <h2>Pantau status surat Anda</h2>
           <p>
-            Setiap pengajuan memiliki nomor pelacakan. Status berubah setelah
-            petugas desa memeriksa atau menandatangani berkas.
+            Status berubah setelah petugas desa memeriksa atau menandatangani
+            berkas.
           </p>
         </div>
         <Link to="/warga/layanan" className="btn btn-primary">

@@ -90,8 +90,6 @@ export default function UmkmPesanan() {
     <div className="page-stack">
       <section className="page-intro">
         <div>
-          <span className="eyebrow">Transaksi</span>
-          <h2>Pesanan</h2>
           <p>
             Kelola dan pantau status transaksi pelanggan. Konfirmasi pembayaran,
             proses pesanan, lalu tandai selesai setelah diterima pembeli.

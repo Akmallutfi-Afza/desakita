@@ -151,7 +151,6 @@ export default function Transparency() {
         <div className="container">
           <div className="page-hero-row">
             <div>
-              <span className="eyebrow">Transparansi anggaran</span>
               <h1>APBDes {budget.period}</h1>
               <p>
                 Ringkasan Anggaran Pendapatan dan Belanja Desa Tanjung Beringin.

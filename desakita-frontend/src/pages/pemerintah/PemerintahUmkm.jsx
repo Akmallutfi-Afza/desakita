@@ -51,8 +51,6 @@ export default function PemerintahUmkm() {
     <div className="page-stack">
       <section className="page-intro">
         <div>
-          <span className="eyebrow">Ekonomi desa</span>
-          <h2>Manajemen UMKM</h2>
           <p>
             Tinjau pengajuan usaha baru sebelum tampil di katalog publik. Hanya
             UMKM berstatus Terverifikasi yang dapat dilihat warga.

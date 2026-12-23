@@ -86,49 +86,6 @@ export const demoUsers = {
   },
 }
 
-export const demoAccounts = [
-  {
-    role: 'warga',
-    label: 'Warga',
-    name: 'Budi Santoso',
-    email: 'warga@desakita.id',
-    password: 'warga1234',
-    description: 'Ajukan surat, pantau aspirasi, dan cek notifikasi.',
-  },
-  {
-    role: 'umkm',
-    label: 'Pelaku UMKM',
-    name: 'Rina Sihombing',
-    email: 'umkm@desakita.id',
-    password: 'umkm1234',
-    description: 'Kelola produk, pesanan, dan profil Kopi Tanjung.',
-  },
-  {
-    role: 'staf',
-    label: 'Staf Desa',
-    name: 'Sari Simanjuntak',
-    email: 'staf@desakita.id',
-    password: 'staf1234',
-    description: 'Verifikasi berkas surat dan tanggapi aspirasi warga.',
-  },
-  {
-    role: 'kades',
-    label: 'Kepala Desa',
-    name: 'Manahan Sihombing',
-    email: 'kades@desakita.id',
-    password: 'kades1234',
-    description: 'Tinjau, setujui, dan tandatangani surat warga.',
-  },
-  {
-    role: 'admin',
-    label: 'Admin Website',
-    name: 'Dodi Pratama',
-    email: 'admin@desakita.id',
-    password: 'admin1234',
-    description: 'Kelola konten, UMKM, APBDes, dan data penduduk.',
-  },
-]
-
 export const letterTypes = [
   {
     id: 'sku',

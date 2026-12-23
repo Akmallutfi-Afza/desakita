@@ -101,12 +101,8 @@ export default function Agenda() {
     <div className="page agenda-page">
       <section className="page-hero page-hero-cream">
         <div className="container">
-          <span className="eyebrow">Agenda desa</span>
-          <h1>Kegiatan di Tanjung Beringin</h1>
-          <p>
-            Jadwal posyandu, musyawarah, kerja bakti, dan kegiatan UMKM. Semua
-            warga terbuka untuk hadir.
-          </p>
+          <h1>Agenda Desa</h1>
+          <p>Jadwal kegiatan warga di Tanjung Beringin.</p>
         </div>
       </section>
 
@@ -129,7 +125,6 @@ export default function Agenda() {
             <div className="calendar-card">
               <div className="calendar-head">
                 <div>
-                  <span className="eyebrow">Kalender</span>
                   <h2>
                     {new Intl.DateTimeFormat('id-ID', {
                       month: 'long',
@@ -230,7 +225,6 @@ export default function Agenda() {
 
             <aside className="agenda-side">
               <div className="agenda-side-head">
-                <span className="eyebrow">Agenda mendatang</span>
                 <h2>{filtered.length} kegiatan terjadwal</h2>
               </div>
               <div className="agenda-side-list">

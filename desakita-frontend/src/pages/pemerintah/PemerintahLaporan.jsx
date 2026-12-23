@@ -55,8 +55,6 @@ export default function PemerintahLaporan() {
     <div className="page-stack">
       <section className="page-intro">
         <div>
-          <span className="eyebrow">Aspirasi masyarakat</span>
-          <h2>Laporan Warga</h2>
           <p>
             Disposisikan laporan yang masuk ke bidang pengampu, lalu kirimkan
             tanggapan resmi kepada pelapor. Tanggapan wajib paling lambat tujuh

@@ -148,8 +148,6 @@ export default function UmkmLaporan() {
       <div className="page-stack">
         <section className="page-intro">
           <div>
-            <span className="eyebrow">Analitik</span>
-            <h2>Laporan Penjualan</h2>
             <p>
               Belum ada transaksi yang tercatat untuk {business.name}. Laporan
               akan terisi otomatis setelah pesanan pertama selesai.
@@ -187,12 +185,7 @@ export default function UmkmLaporan() {
     <div className="page-stack">
       <section className="page-intro">
         <div>
-          <span className="eyebrow">Analitik</span>
-          <h2>Laporan Penjualan</h2>
-          <p>
-            Analisis performa toko {business.name}. Data pada versi frontend ini
-            merupakan contoh untuk menggambarkan laporan yang akan tersedia.
-          </p>
+          <p>Ringkasan penjualan {business.name}.</p>
         </div>
         <div className="page-hero-actions">
           <label className="select-input">

@@ -157,8 +157,6 @@ export default function UmkmProduk() {
     <div className="page-stack">
       <section className="page-intro">
         <div>
-          <span className="eyebrow">Katalog toko</span>
-          <h2>Produk</h2>
           <p>
             Kelola produk yang tampil di halaman toko Anda. Produk nonaktif tetap
             tersimpan sebagai arsip dan tidak tampil di katalog publik.

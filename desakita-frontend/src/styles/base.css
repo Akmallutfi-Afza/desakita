@@ -101,7 +101,7 @@ p {
 }
 
 .section {
-  padding: 92px 0;
+  padding: 64px 0;
 }
 
 .section-cream {
@@ -116,12 +116,10 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 8px;
-  color: var(--teal-700);
-  font-size: 11px;
-  font-weight: 750;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .eyebrow-light {
@@ -464,9 +462,8 @@ p {
 .panel {
   background: #fff;
   border: 1px solid var(--line-soft);
-  border-radius: 16px;
-  padding: 22px;
-  box-shadow: var(--shadow-sm);
+  border-radius: 12px;
+  padding: 20px;
 }
 
 .panel-head {
@@ -502,8 +499,8 @@ p {
 
 .summary-grid {
   display: grid;
-  gap: 16px;
-  margin-bottom: 20px;
+  gap: 14px;
+  margin-bottom: 18px;
 }
 
 .summary-grid-4 {
@@ -515,12 +512,10 @@ p {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  min-height: 134px;
-  padding: 17px;
+  padding: 16px;
   background: #fff;
   border: 1px solid var(--line-soft);
-  border-radius: 14px;
-  box-shadow: var(--shadow-sm);
+  border-radius: 12px;
 }
 
 .summary-card > span:not(.summary-icon) {
@@ -596,10 +591,10 @@ p {
 }
 
 .page-intro h2 {
-  margin: 3px 0 8px;
-  font-size: 27px;
-  line-height: 1.2;
-  letter-spacing: -0.03em;
+  margin: 2px 0 6px;
+  font-size: 23px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 .page-intro p {
@@ -637,7 +632,7 @@ p {
 }
 
 .page-hero {
-  padding: 60px 0 44px;
+  padding: 44px 0 32px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -646,18 +641,18 @@ p {
 }
 
 .page-hero h1 {
-  margin: 7px 0 12px;
-  font-size: clamp(34px, 4.6vw, 54px);
-  line-height: 1.05;
-  letter-spacing: -0.045em;
+  margin: 4px 0 10px;
+  font-size: clamp(30px, 3.4vw, 42px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
 .page-hero p {
-  max-width: 660px;
+  max-width: 620px;
   margin: 0;
   color: var(--ink-soft);
-  font-size: 15px;
-  line-height: 1.7;
+  font-size: 14px;
+  line-height: 1.65;
 }
 
 .page-hero-row {
@@ -1963,7 +1958,7 @@ p {
   }
 
   .section {
-    padding: 64px 0;
+    padding: 48px 0;
   }
 
   .page-intro,

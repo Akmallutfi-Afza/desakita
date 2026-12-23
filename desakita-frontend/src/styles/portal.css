@@ -441,50 +441,17 @@
 
 /* Welcome card */
 .welcome-card {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(240px, 0.6fr);
-  gap: 30px;
-  align-items: center;
-  overflow: hidden;
-  padding: 29px 30px;
-  border-radius: 18px;
-  background: linear-gradient(118deg, #0a4352 0%, #0e647d 58%, #197f96 100%);
+  padding: 24px 26px;
+  border-radius: 14px;
+  background: var(--teal-800);
   color: #fff;
-  box-shadow: 0 18px 42px rgba(10, 60, 75, 0.18);
-}
-
-.welcome-card::after {
-  content: '';
-  position: absolute;
-  top: -150px;
-  right: -80px;
-  width: 390px;
-  height: 390px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 50%;
-  box-shadow: 0 0 0 44px rgba(255, 255, 255, 0.035), 0 0 0 90px rgba(255, 255, 255, 0.025);
-  pointer-events: none;
-}
-
-.welcome-card-umkm {
-  background: linear-gradient(118deg, #0a4352 0%, #0e647d 55%, #237f75 100%);
-}
-
-.welcome-card-gov {
-  background: linear-gradient(118deg, #093b49 0%, #0d5e75 60%, #15738b 100%);
-}
-
-.welcome-card > div:first-child {
-  position: relative;
-  z-index: 1;
 }
 
 .welcome-card h2 {
-  margin: 6px 0 9px;
-  font-size: clamp(25px, 2.7vw, 33px);
-  line-height: 1.15;
-  letter-spacing: -0.04em;
+  margin: 4px 0 6px;
+  font-size: clamp(22px, 2.2vw, 28px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 .welcome-card p {
@@ -492,7 +459,7 @@
   margin: 0;
   color: rgba(255, 255, 255, 0.78);
   font-size: 12.5px;
-  line-height: 1.7;
+  line-height: 1.65;
 }
 
 .welcome-card p strong {
@@ -503,7 +470,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 21px;
+  margin-top: 18px;
 }
 
 .welcome-side {
@@ -2762,19 +2729,7 @@
   }
 
   .welcome-card {
-    grid-template-columns: 1fr;
-    padding: 23px;
-  }
-
-  .welcome-side {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .welcome-side-item {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    padding: 20px;
   }
 
   .letter-grid {

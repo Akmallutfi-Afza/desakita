@@ -62,8 +62,6 @@ export default function Notifications() {
     <div className="page-stack">
       <section className="page-intro">
         <div>
-          <span className="eyebrow">Pusat notifikasi</span>
-          <h2>Kabar terbaru untuk Anda</h2>
           <p>{copyByRole[user.role] || copyByRole.warga}</p>
         </div>
         <button

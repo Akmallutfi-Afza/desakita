@@ -36,12 +36,8 @@ export default function News() {
     <div className="page">
       <section className="page-hero page-hero-cream">
         <div className="container">
-          <span className="eyebrow">Kabar desa</span>
           <h1>Berita & Pengumuman</h1>
-          <p>
-            Catatan kegiatan, pengumuman resmi, dan informasi layanan dari
-            Pemerintah Desa Tanjung Beringin.
-          </p>
+          <p>Kegiatan dan pengumuman resmi Pemerintah Desa Tanjung Beringin.</p>
           <div className="news-toolbar">
             <label className="search-input">
               <Search size={17} />

@@ -22,7 +22,7 @@ npm run preview
 
 ## Akun demo
 
-Gunakan tombol **Isi otomatis** pada halaman login, atau ketik manual:
+Gunakan akun berikut pada halaman login:
 
 | Peran | Email | Kata sandi |
 |---|---|---|

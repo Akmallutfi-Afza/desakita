@@ -26,12 +26,7 @@ export default function Layanan() {
     <div className="page-stack">
       <section className="page-intro">
         <div>
-          <span className="eyebrow">Pelayanan administrasi</span>
-          <h2>Ajukan surat tanpa harus antre pagi-pagi</h2>
-          <p>
-            Pilih jenis surat, lengkapi berkas, lalu pantau statusnya. Semua
-            layanan administrasi desa tidak dipungut biaya.
-          </p>
+          <p>Pilih jenis surat, lengkapi berkas, lalu pantau statusnya.</p>
         </div>
         <div className="page-intro-note">
           <Info size={18} />
@@ -103,8 +98,7 @@ export default function Layanan() {
       <section className="panel">
         <div className="panel-head">
           <div>
-            <span className="eyebrow">Alur pengajuan</span>
-            <h2>Empat langkah, selesai</h2>
+            <h2>Alur Pengajuan</h2>
           </div>
         </div>
         <div className="steps-grid">

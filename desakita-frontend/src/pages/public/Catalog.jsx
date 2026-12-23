@@ -79,11 +79,10 @@ export default function Catalog() {
     <div className="page">
       <section className="page-hero page-hero-cream">
         <div className="container">
-          <span className="eyebrow">Katalog UMKM</span>
-          <h1>Produk warga Tanjung Beringin</h1>
+          <h1>Katalog UMKM</h1>
           <p>
-            Semua usaha di katalog ini sudah diverifikasi Pemerintah Desa. Hubungi
-            penjual langsung melalui WhatsApp untuk pemesanan.
+            Daftar usaha warga Tanjung Beringin yang sudah diverifikasi
+            Pemerintah Desa. Hubungi penjual langsung melalui WhatsApp.
           </p>
           <div className="catalog-toolbar">
             <label className="search-input">

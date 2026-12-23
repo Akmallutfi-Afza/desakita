@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom'
 import {
   ArrowRight,
   ArrowUpRight,
-  Bell,
   CalendarDays,
   ChevronRight,
   Clock,
@@ -17,7 +16,7 @@ import {
 import { useAuth } from '../../context/AuthContext'
 import { useData } from '../../context/DataContext'
 import StatusBadge from '../../components/StatusBadge'
-import { dateLong, number } from '../../lib/format'
+import { dateLong } from '../../lib/format'
 
 const greeting = () => {
   const hour = new Date().getHours()
@@ -67,10 +66,7 @@ export default function WargaDashboard() {
           <h2>
             {greeting()}, {user.name.split(' ')[0]}.
           </h2>
-          <p>
-            Semua urusan administrasi dan aspirasi Anda dapat dipantau dari
-            halaman ini.
-          </p>
+          <p>Ringkasan pengajuan dan aspirasi Anda.</p>
           <div className="welcome-actions">
             <Link to="/warga/layanan" className="btn btn-light">
               <Plus size={16} /> Ajukan surat
@@ -78,26 +74,6 @@ export default function WargaDashboard() {
             <Link to="/warga/laporan" className="btn btn-outline-light">
               <Send size={16} /> Sampaikan aspirasi
             </Link>
-          </div>
-        </div>
-        <div className="welcome-side">
-          <div className="welcome-side-item">
-            <span>
-              <FileClock size={17} /> Pengajuan aktif
-            </span>
-            <strong>{activeRequests.length}</strong>
-          </div>
-          <div className="welcome-side-item">
-            <span>
-              <MessageSquareWarning size={17} /> Aspirasi berjalan
-            </span>
-            <strong>{activeReports.length}</strong>
-          </div>
-          <div className="welcome-side-item">
-            <span>
-              <Bell size={17} /> Notifikasi baru
-            </span>
-            <strong>{notifications.length}</strong>
           </div>
         </div>
       </section>
@@ -142,7 +118,6 @@ export default function WargaDashboard() {
           <section className="panel">
             <div className="panel-head">
               <div>
-                <span className="eyebrow">Pengajuan surat</span>
                 <h2>Pengajuan terakhir</h2>
               </div>
               <Link to="/warga/pengajuan" className="text-link">
@@ -205,7 +180,6 @@ export default function WargaDashboard() {
           <section className="panel">
             <div className="panel-head">
               <div>
-                <span className="eyebrow">Aspirasi & laporan</span>
                 <h2>Laporan terakhir</h2>
               </div>
               <Link to="/warga/laporan" className="text-link">
@@ -261,7 +235,6 @@ export default function WargaDashboard() {
           <section className="panel">
             <div className="panel-head">
               <div>
-                <span className="eyebrow">Agenda</span>
                 <h2>Kegiatan terdekat</h2>
               </div>
               <Link to="/agenda" className="icon-link" aria-label="Lihat agenda">
@@ -293,7 +266,6 @@ export default function WargaDashboard() {
           <section className="panel">
             <div className="panel-head">
               <div>
-                <span className="eyebrow">Informasi</span>
                 <h2>Kabar desa</h2>
               </div>
               <Link to="/berita" className="text-link">

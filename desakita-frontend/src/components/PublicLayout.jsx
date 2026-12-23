@@ -115,9 +115,7 @@ export default function PublicLayout() {
           <div className="footer-brand">
             <Logo light />
             <p>
-              Portal pelayanan publik digital terpadu Desa Tanjung Beringin,
-              Kabupaten Dairi. Dibangun untuk memudahkan warga, bukan menjauhkan
-              mereka dari kantor desa.
+              Portal pelayanan publik Desa Tanjung Beringin, Kabupaten Dairi.
             </p>
             <div className="footer-contact">
               <span>
@@ -150,17 +148,12 @@ export default function PublicLayout() {
             <p>Senin–Kamis, 08.00–15.00</p>
             <p>Jumat, 08.00–11.30</p>
             <p>Sabtu–Minggu, libur</p>
-            <div className="footer-stamp">
-              <span>Desa Digital</span>
-              <strong>Dairi, Sumatera Utara</strong>
-            </div>
           </div>
         </div>
         <div className="container footer-bottom">
           <p>© 2026 Pemerintah Desa Tanjung Beringin. Semua hak dilindungi.</p>
           <p className="footer-credit">
-            Foto sampul: Danau Toba, Wikimedia Commons. Data pada situs ini
-            merupakan data contoh untuk pengembangan.
+            Foto: Danau Toba, Wikimedia Commons. Data merupakan contoh.
           </p>
         </div>
       </footer>

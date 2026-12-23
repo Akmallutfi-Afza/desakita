@@ -88,12 +88,9 @@ export default function Laporan() {
     <div className="page-stack">
       <section className="page-intro">
         <div>
-          <span className="eyebrow">Aspirasi & pengaduan</span>
-          <h2>Sampaikan kondisi yang perlu ditangani desa</h2>
           <p>
-            Laporan Anda masuk ke antrean Staf Desa, lalu diteruskan ke bidang
-            yang menangani. Setiap tanggapan resmi dapat dipantau di halaman
-            laporan.
+            Laporan masuk ke antrean Staf Desa dan diteruskan ke bidang yang
+            menangani.
           </p>
         </div>
         <div className="page-intro-note">

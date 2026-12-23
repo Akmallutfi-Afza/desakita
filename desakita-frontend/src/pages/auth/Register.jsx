@@ -1,19 +1,16 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
-  ArrowLeft,
-  ArrowRight,
   Building2,
   Eye,
   EyeOff,
+  IdCard,
   Lock,
   Mail,
   MapPin,
   Phone,
-  ShieldCheck,
   UserRound,
 } from 'lucide-react'
-import Logo from '../../components/Logo'
 import { useAuth } from '../../context/AuthContext'
 import { useData } from '../../context/DataContext'
 import { useToast } from '../../context/ToastContext'
@@ -110,21 +107,19 @@ export default function Register() {
       />
       <div className="auth-shade" aria-hidden="true" />
       <header className="auth-header">
-        <Logo light />
+        <Link to="/" className="auth-brand">
+          DesaKita
+        </Link>
         <Link to="/" className="auth-back">
-          <ArrowLeft size={16} /> Kembali ke beranda
+          Kembali ke Beranda
         </Link>
       </header>
 
-      <main className="auth-main auth-main-register">
+      <main className="auth-main">
         <div className="auth-card auth-card-wide">
           <div className="auth-card-head">
-            <span className="eyebrow">Pendaftaran akun</span>
-            <h1>Buat akun DesaKita</h1>
-            <p>
-              Pilih jenis akun, lalu lengkapi data sesuai Kartu Keluarga dan KTP
-              Anda.
-            </p>
+            <h1>Daftar Akun Baru</h1>
+            <p>Isi data di bawah untuk membuat akun.</p>
           </div>
 
           <div className="auth-tabs" role="tablist" aria-label="Jenis akun">
@@ -167,7 +162,7 @@ export default function Register() {
               <label className="form-field">
                 <span>NIK</span>
                 <div className="input-with-icon">
-                  <ShieldCheck size={16} />
+                  <IdCard size={16} />
                   <input
                     type="text"
                     inputMode="numeric"
@@ -251,7 +246,7 @@ export default function Register() {
                     type={showPassword ? 'text' : 'password'}
                     value={form.password}
                     onChange={(event) => update('password', event.target.value)}
-                    placeholder="Minimal 8 karakter"
+                    placeholder="Min. 8 karakter"
                     autoComplete="new-password"
                     required
                   />
@@ -287,10 +282,7 @@ export default function Register() {
                 checked={form.agree}
                 onChange={(event) => update('agree', event.target.checked)}
               />
-              <span>
-                Saya menyatakan data yang diisi benar dan bersedia diverifikasi
-                oleh Pemerintah Desa Tanjung Beringin.
-              </span>
+              <span>Saya menyatakan data yang diisi sudah benar.</span>
             </label>
 
             {error && (
@@ -300,24 +292,23 @@ export default function Register() {
             )}
 
             <button type="submit" className="btn btn-primary btn-block btn-lg" disabled={submitting}>
-              {submitting ? 'Membuat akun...' : role === 'umkm' ? 'Daftar sebagai UMKM' : 'Daftar sebagai warga'}
-              {!submitting && <ArrowRight size={17} />}
+              {submitting ? 'Membuat akun...' : 'Daftar Sekarang'}
             </button>
           </form>
 
           <p className="auth-switch">
-            Sudah punya akun? <Link to="/login">Masuk di sini</Link>
+            Sudah punya akun? <Link to="/login">Masuk</Link>
           </p>
-
-          <div className="auth-secure">
-            <ShieldCheck size={15} />
-            <span>
-              Pada versi frontend ini, akun baru tersimpan di penyimpanan lokal
-              perangkat Anda.
-            </span>
-          </div>
         </div>
       </main>
+
+      <footer className="auth-footer">
+        <p>© 2026 DesaKita. Membangun Bersama.</p>
+        <div className="auth-footer-links">
+          <Link to="/tentang">Tentang</Link>
+          <Link to="/tentang#kontak">Kontak Kami</Link>
+        </div>
+      </footer>
     </div>
   )
 }

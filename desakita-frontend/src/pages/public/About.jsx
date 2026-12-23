@@ -18,13 +18,11 @@ export default function About() {
         <img src="/images/hero-lake-toba.jpg" alt="Perbukitan dan Danau Toba" />
         <div className="about-hero-shade" />
         <div className="container about-hero-copy">
-          <span className="hero-kicker">
-            <span className="hero-kicker-dot" /> Profil desa
-          </span>
+          <span className="hero-kicker">Profil desa</span>
           <h1>Desa Tanjung Beringin</h1>
           <p>
-            Kabupaten Dairi, Sumatera Utara. Sebuah desa pertanian di sekitar
-            Danau Toba yang tumbuh bersama warga, petani, dan pelaku UMKM-nya.
+            Kabupaten Dairi, Sumatera Utara. Desa pertanian di sekitar Danau
+            Toba.
           </p>
         </div>
       </section>
@@ -32,17 +30,10 @@ export default function About() {
       <section className="section section-white">
         <div className="container about-intro-grid">
           <div>
-            <span className="eyebrow">Tentang kami</span>
-            <h2>Melayani dengan data yang rapi, informasi yang terbuka.</h2>
+            <h2>Pelayanan Desa Tanjung Beringin</h2>
             <p>
-              Pemerintah Desa Tanjung Beringin menjalankan pelayanan administrasi,
-              pembangunan, pembinaan kemasyarakatan, dan pemberdayaan masyarakat.
-              Portal DesaKita disiapkan agar warga tidak perlu menebak urutan
-              pengurusan surat atau menunggu kabar tanpa kepastian.
-            </p>
-            <p>
-              Portal ini masih terus dikembangkan. Masukan dari warga menjadi
-              bagian dari perbaikan layanan berikutnya.
+              Pemerintah Desa Tanjung Beringin melayani administrasi,
+              pembangunan, dan pemberdayaan masyarakat melalui portal DesaKita.
             </p>
             <div className="about-stats">
               <div>
@@ -93,13 +84,9 @@ export default function About() {
         <div className="container">
           <div className="section-head">
             <div>
-              <span className="eyebrow">Pelayanan</span>
-              <h2>Siapa yang melayani di kantor desa</h2>
+              <h2>Perangkat Desa</h2>
             </div>
-            <p>
-              Datang langsung pada jam kerja atau gunakan portal untuk layanan
-              yang sudah tersedia secara daring.
-            </p>
+            <p>Datang pada jam kerja atau gunakan layanan daring di portal.</p>
           </div>
           <div className="people-grid">
             <div className="person-card">
@@ -133,14 +120,13 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section section-cream">
+      <section className="section section-cream" id="kontak">
         <div className="container contact-grid">
           <div>
-            <span className="eyebrow">Kunjungi kami</span>
             <h2>Kantor Desa Tanjung Beringin</h2>
             <p>
-              Silakan datang membawa dokumen asli untuk verifikasi bila diminta.
-              Untuk pertanyaan cepat, gunakan nomor WhatsApp kantor desa.
+              Bawa dokumen asli untuk verifikasi bila diminta, atau hubungi
+              kantor melalui WhatsApp.
             </p>
             <div className="contact-list">
               <div>
@@ -166,11 +152,9 @@ export default function About() {
             </div>
           </div>
           <div className="contact-card">
-            <span className="eyebrow">Butuh surat?</span>
-            <h3>Ajukan dari rumah, ambil di kantor atau unduh online.</h3>
+            <h3>Ajukan surat dari rumah</h3>
             <p>
-              Surat yang sudah ditandatangani Kepala Desa dapat diunduh langsung
-              dari dashboard warga.
+              Surat yang sudah ditandatangani dapat diunduh dari dashboard warga.
             </p>
             <Link to="/login?next=/warga/layanan" className="btn btn-primary btn-block">
               Masuk ke layanan warga <ArrowRight size={16} />

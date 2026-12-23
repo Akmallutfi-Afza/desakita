@@ -89,8 +89,6 @@ export default function UmkmPesan() {
     <div className="page-stack">
       <section className="page-intro page-intro-tight">
         <div>
-          <span className="eyebrow">Komunikasi</span>
-          <h2>Pesan Pembeli</h2>
           <p>
             Balas pertanyaan seputar produk dan pesanan. Pembeli menghubungi Anda
             melalui WhatsApp atau tombol hubungi di katalog.

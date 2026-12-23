@@ -264,10 +264,7 @@ export default function PemerintahKontenEditor() {
                 </button>
               ))}
             </div>
-            <p className="panel-copy">
-              Pada versi frontend ini, gambar dipilih dari aset desa yang tersedia.
-              Unggah gambar sendiri akan tersedia setelah backend terhubung.
-            </p>
+            <p className="panel-copy">Pilih gambar dari aset desa yang tersedia.</p>
           </section>
         </div>
 

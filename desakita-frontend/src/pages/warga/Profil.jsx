@@ -2,8 +2,6 @@ import { useState } from 'react'
 import {
   CalendarDays,
   CheckCircle2,
-  KeyRound,
-  Lock,
   Mail,
   MapPin,
   Phone,
@@ -131,40 +129,6 @@ export default function Profil() {
             </form>
           </section>
 
-          <section className="panel">
-            <div className="panel-head">
-              <div>
-                <span className="eyebrow">Keamanan</span>
-                <h2>Kata sandi</h2>
-              </div>
-              <span className="pill pill-soft">
-                <Lock size={13} /> Aman
-              </span>
-            </div>
-            <p className="panel-copy">
-              Kata sandi minimal 8 karakter. Pada versi frontend ini, perubahan
-              kata sandi belum terhubung ke server.
-            </p>
-            <div className="form-grid-2">
-              <label className="form-field">
-                <span>Kata sandi saat ini</span>
-                <input type="password" placeholder="••••••••" disabled />
-              </label>
-              <label className="form-field">
-                <span>Kata sandi baru</span>
-                <input type="password" placeholder="Minimal 8 karakter" disabled />
-              </label>
-            </div>
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={() =>
-                toast('Fitur ubah kata sandi akan tersedia setelah backend terhubung.', 'info')
-              }
-            >
-              <KeyRound size={16} /> Ubah kata sandi
-            </button>
-          </section>
         </div>
 
         <aside className="profile-aside">
@@ -202,10 +166,8 @@ export default function Profil() {
           </section>
 
           <section className="aside-card">
-            <span className="eyebrow">Mode pengembangan</span>
             <h3>Data contoh</h3>
             <p className="aside-copy">
-              Semua perubahan pada versi frontend ini disimpan di browser Anda.
               Kembalikan data ke kondisi awal bila ingin mencoba alur dari awal.
             </p>
             <button
@@ -223,7 +185,7 @@ export default function Profil() {
         open={resetOpen}
         onClose={() => setResetOpen(false)}
         title="Kembalikan data contoh?"
-        subtitle="Pengajuan, laporan, pesanan, dan perubahan lain yang Anda buat akan dihapus dari penyimpanan lokal."
+        subtitle="Pengajuan, laporan, pesanan, dan perubahan lain akan dihapus."
         size="sm"
         footer={
           <>

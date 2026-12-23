@@ -90,17 +90,10 @@ export default function NewsDetail() {
             {article.content.split('\n\n').map((paragraph) => (
               <p key={paragraph.slice(0, 32)}>{paragraph}</p>
             ))}
-            <div className="article-note">
-              <strong>Ada informasi yang perlu ditanyakan?</strong>
-              <p>
-                Hubungi kantor desa pada jam kerja atau sampaikan pertanyaan
-                melalui kanal aspirasi di portal DesaKita.
-              </p>
-            </div>
           </div>
           <aside className="article-aside">
             <div className="aside-card">
-              <span className="eyebrow">Baca berikutnya</span>
+              <h3>Berita lainnya</h3>
               {suggestions.map((item) => (
                 <Link to={`/berita/${item.slug}`} className="aside-news" key={item.id}>
                   <img src={item.image} alt="" loading="lazy" />
