@@ -86,7 +86,7 @@ export class PemerintahService {
     budget.realisasiBelanja = this.sumCategories(budget.belanja, 'realisasi');
   }
 
-  createBudget(user: User, body: BudgetInput) {
+  async createBudget(user: User, body: BudgetInput) {
     if (!body.period) {
       throw new BadRequestException('Periode (tahun) wajib diisi.');
     }
@@ -113,11 +113,11 @@ export class PemerintahService {
     this.recalculate(budget);
 
     this.db.db.budgets.unshift(budget);
-    this.db.save();
+    await this.db.save();
     return budget;
   }
 
-  saveBudget(user: User, period: string, body: BudgetInput) {
+  async saveBudget(user: User, period: string, body: BudgetInput) {
     const budget = this.findBudget(period);
     if (budget.status === 'Dipublikasikan') {
       throw new BadRequestException('APBDes yang sudah dipublikasikan tidak bisa diubah.');
@@ -133,12 +133,12 @@ export class PemerintahService {
       by: user.name,
       text: `Draf APBDes ${period} diperbarui.`,
     });
-    this.db.save();
+    await this.db.save();
 
     return budget;
   }
 
-  submitBudget(user: User, period: string) {
+  async submitBudget(user: User, period: string) {
     const budget = this.findBudget(period);
     if (budget.status !== 'Draf') {
       throw new BadRequestException('Hanya APBDes berstatus Draf yang bisa diajukan.');
@@ -159,12 +159,12 @@ export class PemerintahService {
       body: 'Admin Website mengajukan publikasi APBDes untuk ditinjau.',
       link: '/pemerintah/anggaran',
     });
-    this.db.save();
+    await this.db.save();
 
     return budget;
   }
 
-  decideBudget(user: User, period: string, body: { approve?: boolean; note?: string }) {
+  async decideBudget(user: User, period: string, body: { approve?: boolean; note?: string }) {
     const budget = this.findBudget(period);
     if (budget.status !== 'Menunggu Persetujuan') {
       throw new BadRequestException('APBDes ini tidak sedang menunggu persetujuan.');
@@ -196,7 +196,7 @@ export class PemerintahService {
         : `Kepala Desa meminta revisi: ${note || 'lihat catatan pada menu anggaran.'}`,
       link: '/pemerintah/anggaran',
     });
-    this.db.save();
+    await this.db.save();
 
     return budget;
   }
@@ -217,7 +217,7 @@ export class PemerintahService {
     return article;
   }
 
-  createNews(user: User, body: NewsInput) {
+  async createNews(user: User, body: NewsInput) {
     if (!body.title || !body.content) {
       throw new BadRequestException('Judul dan isi berita wajib diisi.');
     }
@@ -244,11 +244,11 @@ export class PemerintahService {
     };
 
     this.db.db.news.unshift(article);
-    this.db.save();
+    await this.db.save();
     return article;
   }
 
-  updateNews(id: string, body: NewsInput) {
+  async updateNews(id: string, body: NewsInput) {
     const article = this.findNews(id);
     const allowed: (keyof NewsInput)[] = [
       'title',
@@ -271,24 +271,24 @@ export class PemerintahService {
     if (body.status && NEWS_STATUSES.includes(body.status)) changes.status = body.status;
 
     Object.assign(article, changes);
-    this.db.save();
+    await this.db.save();
     return article;
   }
 
-  updateNewsStatus(id: string, status?: string) {
+  async updateNewsStatus(id: string, status?: string) {
     if (!status || !NEWS_STATUSES.includes(status)) {
       throw new BadRequestException('Status berita harus Draf, Terbit, atau Arsip.');
     }
     const article = this.findNews(id);
     article.status = status;
-    this.db.save();
+    await this.db.save();
     return article;
   }
 
-  deleteNews(id: string) {
+  async deleteNews(id: string) {
     const article = this.findNews(id);
     this.db.db.news = this.db.db.news.filter((item) => item.id !== id);
-    this.db.save();
+    await this.db.save();
     return { message: `Berita "${article.title}" berhasil dihapus.` };
   }
 
@@ -304,7 +304,7 @@ export class PemerintahService {
     return agenda;
   }
 
-  createAgenda(body: AgendaInput) {
+  async createAgenda(body: AgendaInput) {
     if (!body.title || !body.date || !body.time) {
       throw new BadRequestException('Judul, tanggal, dan waktu agenda wajib diisi.');
     }
@@ -321,11 +321,11 @@ export class PemerintahService {
     };
 
     this.db.db.agendas.unshift(agenda);
-    this.db.save();
+    await this.db.save();
     return agenda;
   }
 
-  updateAgenda(id: string, body: AgendaInput) {
+  async updateAgenda(id: string, body: AgendaInput) {
     const agenda = this.findAgenda(id);
     const allowed: (keyof AgendaInput)[] = [
       'date',
@@ -344,14 +344,14 @@ export class PemerintahService {
     }
 
     Object.assign(agenda, changes);
-    this.db.save();
+    await this.db.save();
     return agenda;
   }
 
-  deleteAgenda(id: string) {
+  async deleteAgenda(id: string) {
     this.findAgenda(id);
     this.db.db.agendas = this.db.db.agendas.filter((item) => item.id !== id);
-    this.db.save();
+    await this.db.save();
     return { message: 'Agenda berhasil dihapus.' };
   }
 
@@ -369,7 +369,7 @@ export class PemerintahService {
     return list;
   }
 
-  createResident(body: ResidentInput) {
+  async createResident(body: ResidentInput) {
     if (!body.nik || !body.name) {
       throw new BadRequestException('NIK dan nama wajib diisi.');
     }
@@ -392,7 +392,7 @@ export class PemerintahService {
     };
 
     this.db.db.residents.unshift(resident);
-    this.db.save();
+    await this.db.save();
     return resident;
   }
 

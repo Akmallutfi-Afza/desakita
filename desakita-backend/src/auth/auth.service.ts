@@ -156,12 +156,12 @@ export class AuthService {
       });
     }
 
-    this.db.save();
+    await this.db.save();
 
     return { token: await this.makeToken(user), user: this.sanitize(user) };
   }
 
-  updateProfile(user: User, body: UpdateProfileInput) {
+  async updateProfile(user: User, body: UpdateProfileInput) {
     if (body.email !== undefined) {
       const email = body.email.trim().toLowerCase();
       if (!email) throw new BadRequestException('Email wajib diisi.');
@@ -190,7 +190,7 @@ export class AuthService {
       }
     }
 
-    this.db.save();
+    await this.db.save();
     return this.sanitize(user);
   }
 

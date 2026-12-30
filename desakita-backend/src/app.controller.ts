@@ -19,8 +19,8 @@ export class AppController {
   // Akun yang sudah terdaftar tidak ikut terhapus.
   @Post('admin/reset')
   @UseGuards(AuthGuard)
-  reset() {
-    this.db.reset();
+  async reset() {
+    await this.db.reset();
     return { message: 'Data berhasil dikembalikan ke data contoh.' };
   }
 }

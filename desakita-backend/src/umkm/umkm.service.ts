@@ -129,7 +129,7 @@ export class UmkmService {
     return list;
   }
 
-  createBusiness(user: User, body: CreateBusinessInput) {
+  async createBusiness(user: User, body: CreateBusinessInput) {
     if (this.findMyBusiness(user)) {
       throw new BadRequestException('Anda sudah punya profil usaha.');
     }
@@ -175,12 +175,12 @@ export class UmkmService {
       body: `${business.name} mendaftar dan menunggu verifikasi.`,
       link: `/pemerintah/umkm/${id}`,
     });
-    this.db.save();
+    await this.db.save();
 
     return business;
   }
 
-  updateBusiness(user: User, body: CreateBusinessInput) {
+  async updateBusiness(user: User, body: CreateBusinessInput) {
     const business = this.requireMyBusiness(user);
     const allowed: (keyof CreateBusinessInput)[] = [
       'name',
@@ -204,12 +204,12 @@ export class UmkmService {
       }
     }
     Object.assign(business, changes, { updatedAt: new Date().toISOString() });
-    this.db.save();
+    await this.db.save();
 
     return business;
   }
 
-  verifyBusiness(user: User, id: string, body: { approve?: boolean; note?: string }) {
+  async verifyBusiness(user: User, id: string, body: { approve?: boolean; note?: string }) {
     const business = this.db.db.businesses.find((item) => item.id === id);
     if (!business) throw new NotFoundException('UMKM tidak ditemukan.');
 
@@ -230,7 +230,7 @@ export class UmkmService {
         : `Pengajuan ${business.name} ditolak: ${note}`,
       link: '/umkm/profil',
     });
-    this.db.save();
+    await this.db.save();
 
     return business;
   }
@@ -247,7 +247,7 @@ export class UmkmService {
     return this.db.db.products.filter((item) => item.businessId === business.id);
   }
 
-  createProduct(user: User, body: CreateProductInput) {
+  async createProduct(user: User, body: CreateProductInput) {
     if (!body.name || body.price === undefined || body.price === null) {
       throw new BadRequestException('Nama produk dan harga wajib diisi.');
     }
@@ -275,12 +275,12 @@ export class UmkmService {
     if (product.active) {
       this.db.db.catalogProducts.unshift(this.toCatalogProduct(product));
     }
-    this.db.save();
+    await this.db.save();
 
     return product;
   }
 
-  updateProduct(user: User, id: string, body: CreateProductInput) {
+  async updateProduct(user: User, id: string, body: CreateProductInput) {
     const product = this.requireOwnProduct(user, id);
     const allowed: (keyof CreateProductInput)[] = [
       'name',
@@ -301,17 +301,17 @@ export class UmkmService {
     }
     Object.assign(product, changes, { updatedAt: new Date().toISOString() });
     this.syncCatalog(product);
-    this.db.save();
+    await this.db.save();
 
     return product;
   }
 
-  toggleProduct(user: User, id: string) {
+  async toggleProduct(user: User, id: string) {
     const product = this.requireOwnProduct(user, id);
     product.active = !product.active;
     product.updatedAt = new Date().toISOString();
     this.syncCatalog(product);
-    this.db.save();
+    await this.db.save();
 
     return product;
   }
@@ -331,7 +331,7 @@ export class UmkmService {
       .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
   }
 
-  updateOrderStatus(user: User, id: string, status?: string) {
+  async updateOrderStatus(user: User, id: string, status?: string) {
     if (!status || !ORDER_STATUSES.includes(status)) {
       throw new BadRequestException(`Status harus salah satu dari: ${ORDER_STATUSES.join(', ')}`);
     }
@@ -347,7 +347,7 @@ export class UmkmService {
     }
 
     order.status = status;
-    this.db.save();
+    await this.db.save();
 
     return order;
   }
@@ -373,7 +373,7 @@ export class UmkmService {
     return this.db.db.chats.filter((item) => item.businessId === business.id);
   }
 
-  sendMessage(user: User, chatId: string, text?: string) {
+  async sendMessage(user: User, chatId: string, text?: string) {
     if (!text || !text.trim()) {
       throw new BadRequestException('Pesan tidak boleh kosong.');
     }
@@ -386,15 +386,15 @@ export class UmkmService {
       at: new Date().toISOString(),
     });
     chat.unread = 0;
-    this.db.save();
+    await this.db.save();
 
     return chat;
   }
 
-  markChatRead(user: User, chatId: string) {
+  async markChatRead(user: User, chatId: string) {
     const chat = this.requireOwnChat(user, chatId);
     chat.unread = 0;
-    this.db.save();
+    await this.db.save();
 
     return chat;
   }

@@ -63,7 +63,7 @@ export class RequestsService {
     return request;
   }
 
-  create(user: User, body: CreateRequestInput) {
+  async create(user: User, body: CreateRequestInput) {
     if (!body.letterType || !body.purpose) {
       throw new BadRequestException('Jenis surat dan keperluan wajib diisi.');
     }
@@ -118,12 +118,12 @@ export class RequestsService {
       body: `${user.name} mengajukan ${letterType.code}.`,
       link: `/pemerintah/layanan/${id}`,
     });
-    this.db.save();
+    await this.db.save();
 
     return request;
   }
 
-  verify(user: User, id: string, note?: string) {
+  async verify(user: User, id: string, note?: string) {
     const request = this.findRequest(id);
     if (request.status !== 'Menunggu Verifikasi') {
       throw new BadRequestException('Pengajuan ini sudah tidak menunggu verifikasi.');
@@ -152,12 +152,12 @@ export class RequestsService {
       body: `Berkas ${id} sudah diperiksa Staf Desa dan diteruskan ke Kepala Desa.`,
       link: `/warga/pengajuan/${id}`,
     });
-    this.db.save();
+    await this.db.save();
 
     return request;
   }
 
-  requestRevision(user: User, id: string, note?: string) {
+  async requestRevision(user: User, id: string, note?: string) {
     if (!note || !note.trim()) {
       throw new BadRequestException('Catatan perbaikan wajib diisi.');
     }
@@ -178,12 +178,12 @@ export class RequestsService {
       body: `Staf Desa meminta perbaikan berkas ${id}: ${note.trim()}`,
       link: `/warga/pengajuan/${id}`,
     });
-    this.db.save();
+    await this.db.save();
 
     return request;
   }
 
-  approve(user: User, id: string) {
+  async approve(user: User, id: string) {
     const request = this.findRequest(id);
     if (request.status !== 'Terverifikasi') {
       throw new BadRequestException('Hanya pengajuan terverifikasi yang bisa disetujui.');
@@ -215,12 +215,12 @@ export class RequestsService {
       body: `${request.applicantName} — ${id} sudah disetujui Kepala Desa.`,
       link: `/pemerintah/layanan/${id}`,
     });
-    this.db.save();
+    await this.db.save();
 
     return request;
   }
 
-  reject(user: User, id: string, reason?: string) {
+  async reject(user: User, id: string, reason?: string) {
     if (!reason || !reason.trim()) {
       throw new BadRequestException('Alasan penolakan wajib diisi.');
     }
@@ -242,12 +242,12 @@ export class RequestsService {
       body: `Pengajuan ${id} ditolak: ${reason.trim()}`,
       link: `/warga/pengajuan/${id}`,
     });
-    this.db.save();
+    await this.db.save();
 
     return request;
   }
 
-  resubmit(user: User, id: string, files?: Attachment[]) {
+  async resubmit(user: User, id: string, files?: Attachment[]) {
     const request = this.findRequest(id);
     if (request.applicantId !== user.id) {
       throw new ForbiddenException('Ini bukan pengajuan Anda.');
@@ -272,7 +272,7 @@ export class RequestsService {
       body: `${request.applicantName} mengunggah ulang berkas untuk ${id}.`,
       link: `/pemerintah/layanan/${id}`,
     });
-    this.db.save();
+    await this.db.save();
 
     return request;
   }

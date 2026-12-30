@@ -67,7 +67,7 @@ export class ReportsService {
     return report;
   }
 
-  create(user: User, body: CreateReportInput) {
+  async create(user: User, body: CreateReportInput) {
     if (!body.title || !body.category || !body.description) {
       throw new BadRequestException('Judul, kategori, dan deskripsi wajib diisi.');
     }
@@ -109,12 +109,12 @@ export class ReportsService {
       body: `${report.title} — ${report.category}.`,
       link: `/pemerintah/laporan/${id}`,
     });
-    this.db.save();
+    await this.db.save();
 
     return report;
   }
 
-  forward(user: User, id: string, unit?: string) {
+  async forward(user: User, id: string, unit?: string) {
     if (!unit || !unit.trim()) {
       throw new BadRequestException('Unit tujuan wajib diisi.');
     }
@@ -136,12 +136,12 @@ export class ReportsService {
       body: `Laporan ${id} diteruskan ke ${unit.trim()}.`,
       link: `/warga/laporan/${id}`,
     });
-    this.db.save();
+    await this.db.save();
 
     return report;
   }
 
-  respond(user: User, id: string, body: RespondReportInput) {
+  async respond(user: User, id: string, body: RespondReportInput) {
     if (!body.response || !body.response.trim()) {
       throw new BadRequestException('Tanggapan wajib diisi.');
     }
@@ -172,7 +172,7 @@ export class ReportsService {
       body: `Status laporan ${id} kini ${body.status}. Buka halaman aspirasi untuk membaca tanggapan.`,
       link: `/warga/laporan/${id}`,
     });
-    this.db.save();
+    await this.db.save();
 
     return report;
   }

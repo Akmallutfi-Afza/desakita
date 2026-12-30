@@ -114,12 +114,18 @@ src/
 
 ## Deploy ke Vercel
 
+Frontend dan backend di-deploy sebagai **dua project Vercel terpisah** dari repo yang sama.
+
+**Project 1 — frontend:**
 1. Import repositori ke Vercel.
-2. Framework preset: **Vite**.
-3. Build command: `npm run build`.
-4. Output directory: `dist`.
-5. `vercel.json` sudah berisi rewrite SPA agar rute seperti `/berita/:slug` dan `/warga/pengajuan/:id` tidak 404 saat di-refresh.
-6. Set environment variable `VITE_API_URL` ke alamat backend yang sudah di-deploy.
+2. Root Directory: `desakita-frontend`.
+3. Framework preset: **Vite**.
+4. Build command: `npm run build`.
+5. Output directory: `dist`.
+6. `vercel.json` sudah berisi rewrite SPA agar rute seperti `/berita/:slug` dan `/warga/pengajuan/:id` tidak 404 saat di-refresh.
+7. Set environment variable `VITE_API_URL` ke alamat backend yang sudah di-deploy, misalnya `https://desakita-backend.vercel.app/api`.
+
+**Project 2 — backend:** deploy folder `desakita-backend` sebagai project Vercel terpisah (pakai Supabase untuk database). Langkah lengkapnya ada di `../desakita-backend/README.md` bagian **Deploy ke Vercel**.
 
 ## Catatan aset
 

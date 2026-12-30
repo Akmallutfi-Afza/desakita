@@ -53,14 +53,14 @@ export class PublicController {
   }
 
   @Get('news/:slug')
-  getNewsDetail(@Param('slug') slug: string) {
+  async getNewsDetail(@Param('slug') slug: string) {
     const article = this.db.db.news.find(
       (item) => item.slug === slug && item.status === 'Terbit',
     );
     if (!article) throw new NotFoundException('Berita tidak ditemukan.');
 
     article.views += 1;
-    this.db.save();
+    await this.db.save();
     return article;
   }
 

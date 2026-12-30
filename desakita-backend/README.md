@@ -20,6 +20,8 @@ Server jalan di `http://localhost:3000/api`.
 
 Data contoh ada di `data/seed.json`. Saat pertama kali jalan, file itu disalin ke `data/db.json`. Semua perubahan (pengajuan, laporan, produk, dll) disimpan ke `data/db.json`.
 
+Kalau env `SUPABASE_URL` dan `SUPABASE_SERVICE_ROLE_KEY` diisi, data disimpan ke tabel Supabase `desakita_state` (dipakai saat deploy di Vercel, karena filesystem Vercel tidak permanen). Lihat bagian **Deploy ke Vercel** di bawah.
+
 ## Akun Demo
 
 | Role  | Email                 | Password   |
@@ -161,6 +163,49 @@ Authorization: Bearer <token>
 | POST | `/notifications` | admin | Kirim notifikasi manual |
 | GET | `/health` | publik | Cek server |
 | POST | `/admin/reset` | semua (login) | Kembalikan data ke data contoh. Akun hasil registrasi tetap disimpan |
+
+## Deploy ke Vercel (backend terpisah dari frontend)
+
+Backend ini sudah disiapkan untuk Vercel: entry serverless ada di `api/index.js`, konfigurasi di `vercel.json`, dan penyimpanan data pindah ke Supabase saat env-nya diisi.
+
+### 1. Siapkan database Supabase
+
+Buat project di https://supabase.com, buka **SQL Editor**, lalu jalankan:
+
+```sql
+create table if not exists desakita_state (
+  id text primary key,
+  data jsonb not null,
+  updated_at timestamptz default now()
+);
+```
+
+Ambil `SUPABASE_URL` dan `SUPABASE_SERVICE_ROLE_KEY` dari **Project Settings → API**. Data contoh (`data/seed.json`) otomatis dimasukkan ke tabel saat request pertama kalau barisnya belum ada, jadi tidak perlu insert manual.
+
+### 2. Deploy backend ke Vercel
+
+1. Di Vercel: **Add New → Project**, import repo GitHub `desakita`.
+2. **Root Directory**: `desakita-backend`.
+3. Framework preset: **Other** (build command sudah diatur di `vercel.json`: `npm run build`).
+4. Tambahkan Environment Variables:
+   - `SUPABASE_URL` = URL project Supabase
+   - `SUPABASE_SERVICE_ROLE_KEY` = service role key Supabase (rahasia, jangan di-commit)
+   - `JWT_SECRET` = string random bebas
+5. Deploy. Cek `https://<nama-backend>.vercel.app/api/health` harus mengembalikan `{"status":"ok",...}`.
+6. Semua endpoint ada di bawah `/api`, misalnya `https://<nama-backend>.vercel.app/api/public/bootstrap`.
+
+### 3. Deploy frontend ke Vercel (project terpisah)
+
+1. **Add New → Project** lagi, import repo yang sama.
+2. **Root Directory**: `desakita-frontend`.
+3. Framework preset: **Vite**.
+4. Environment Variable: `VITE_API_URL` = `https://<nama-backend>.vercel.app/api`.
+5. Deploy.
+
+Catatan:
+- Tanpa env Supabase, backend tetap jalan di lokal memakai `data/db.json`.
+- `vercel.json` mengarahkan semua request ke function `api/index.js`.
+- Function Vercel dibatasi waktu eksekusi (default 10 detik) — cukup untuk endpoint di backend ini.
 
 ## Contoh Request
 

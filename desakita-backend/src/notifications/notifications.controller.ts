@@ -38,7 +38,7 @@ export class NotificationsController {
   }
 
   @Patch('read-all')
-  readAll(@Req() req: RequestWithUser) {
+  async readAll(@Req() req: RequestWithUser) {
     let count = 0;
     for (const item of this.db.db.notifications) {
       if (this.isMine(item, req.user) && !item.read) {
@@ -46,12 +46,12 @@ export class NotificationsController {
         count += 1;
       }
     }
-    this.db.save();
+    await this.db.save();
     return { message: `${count} notifikasi ditandai sudah dibaca.` };
   }
 
   @Patch(':id/read')
-  readOne(@Req() req: RequestWithUser, @Param('id') id: string) {
+  async readOne(@Req() req: RequestWithUser, @Param('id') id: string) {
     const notification = this.db.db.notifications.find((item) => item.id === id);
     if (!notification) throw new NotFoundException('Notifikasi tidak ditemukan.');
     if (!this.isMine(notification, req.user)) {
@@ -59,13 +59,13 @@ export class NotificationsController {
     }
 
     notification.read = true;
-    this.db.save();
+    await this.db.save();
     return notification;
   }
 
   @Post()
   @Roles('admin')
-  create(
+  async create(
     @Body()
     body: {
       audience?: string;
@@ -87,7 +87,7 @@ export class NotificationsController {
       body: body.body,
       link: body.link || '/',
     });
-    this.db.save();
+    await this.db.save();
     return notification;
   }
 }
