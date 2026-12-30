@@ -12,7 +12,6 @@ import {
   UserRound,
 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
-import { useData } from '../../context/DataContext'
 import { useToast } from '../../context/ToastContext'
 
 const accountTypes = [
@@ -21,8 +20,7 @@ const accountTypes = [
 ]
 
 export default function Register() {
-  const { register, updateProfile } = useAuth()
-  const { createBusinessForOwner } = useData()
+  const { register } = useAuth()
   const { toast } = useToast()
   const navigate = useNavigate()
 
@@ -44,7 +42,7 @@ export default function Register() {
 
   const update = (key, value) => setForm((current) => ({ ...current, [key]: value }))
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
     setError('')
 
@@ -66,7 +64,7 @@ export default function Register() {
     }
 
     setSubmitting(true)
-    const result = register({
+    const result = await register({
       role,
       name: form.name.trim(),
       email: form.email.trim(),
@@ -85,11 +83,6 @@ export default function Register() {
     }
 
     if (role === 'umkm') {
-      const businessId = createBusinessForOwner({
-        ...result.user,
-        businessName: form.businessName.trim(),
-      })
-      updateProfile({ businessId })
       toast('Akun UMKM dibuat. Profil usaha Anda menunggu verifikasi Admin Website.')
       navigate('/umkm/dashboard', { replace: true })
     } else {

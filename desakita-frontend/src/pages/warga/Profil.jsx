@@ -29,18 +29,22 @@ export default function Profil() {
 
   const update = (key, value) => setForm((current) => ({ ...current, [key]: value }))
 
-  const save = (event) => {
+  const save = async (event) => {
     event.preventDefault()
     if (!form.name.trim() || !form.email.trim()) {
       toast('Nama dan email wajib diisi.', 'error')
       return
     }
-    updateProfile({
+    const result = await updateProfile({
       name: form.name.trim(),
       email: form.email.trim(),
       phone: form.phone.trim(),
       address: form.address.trim(),
     })
+    if (!result.ok) {
+      toast(result.message, 'error')
+      return
+    }
     toast('Profil berhasil diperbarui.')
   }
 
@@ -199,10 +203,10 @@ export default function Profil() {
             <button
               type="button"
               className="btn btn-danger"
-              onClick={() => {
-                resetDemoData()
+              onClick={async () => {
+                const result = await resetDemoData()
                 setResetOpen(false)
-                toast('Data contoh berhasil dikembalikan.')
+                if (result) toast('Data contoh berhasil dikembalikan.')
               }}
             >
               Ya, kembalikan

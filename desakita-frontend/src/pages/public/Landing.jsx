@@ -11,7 +11,6 @@ import {
 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useData } from '../../context/DataContext'
-import { village } from '../../data/mockData'
 import { dateLong, number, rupiah } from '../../lib/format'
 
 const services = [
@@ -44,6 +43,7 @@ const services = [
 export default function Landing() {
   const { user } = useAuth()
   const { db } = useData()
+  const village = db.village
 
   const publishedNews = db.news
     .filter((item) => item.status === 'Terbit')

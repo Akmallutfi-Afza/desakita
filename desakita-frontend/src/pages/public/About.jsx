@@ -8,10 +8,13 @@ import {
   Phone,
   Users,
 } from 'lucide-react'
-import { village } from '../../data/mockData'
+import { useData } from '../../context/DataContext'
 import { number } from '../../lib/format'
 
 export default function About() {
+  const { db } = useData()
+  const village = db.village
+
   return (
     <div className="page about-page">
       <section className="about-hero">

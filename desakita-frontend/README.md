@@ -2,16 +2,30 @@
 
 Frontend portal pelayanan publik digital terpadu **Desa Tanjung Beringin, Kabupaten Dairi**. Dibangun dengan React JS (Vite) berdasarkan skenario use case dan desain pada folder `Refrensi/` dan `Desain/`.
 
-> Status: **frontend saja**. Belum terhubung ke backend NestJS maupun Supabase. Seluruh data contoh dan perubahan pengguna disimpan di `localStorage` browser.
+> Status: **sudah terhubung ke backend NestJS** di folder `../desakita-backend`. Semua data (akun, pengajuan, laporan, UMKM, APBDes, berita, dll) diambil dari API backend. `localStorage` hanya dipakai untuk menyimpan token login.
 
 ## Menjalankan
+
+1. Jalankan backend dulu (lihat `../desakita-backend/README.md`):
+
+```bash
+cd ../desakita-backend
+npm install
+npm run start:dev
+```
+
+2. Jalankan frontend:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Buka `http://localhost:5173`.
+Buka `http://localhost:5173`. Backend harus jalan di `http://localhost:3000/api`. Kalau alamat backend berbeda, buat file `.env` di folder frontend:
+
+```
+VITE_API_URL=http://localhost:3000/api
+```
 
 Build produksi:
 
@@ -34,7 +48,7 @@ Gunakan akun berikut pada halaman login:
 
 Passphrase tanda tangan digital demo: `desakita2026`.
 
-Halaman login juga dapat membuka akun hasil registrasi baru (warga atau UMKM). Akun baru dan data layanan disimpan di browser yang sama.
+Halaman login juga dapat membuka akun hasil registrasi baru (warga atau UMKM). Akun baru dan data layanan disimpan di backend (`desakita-backend/data/db.json`).
 
 ## Cakupan halaman
 
@@ -77,7 +91,8 @@ Halaman login juga dapat membuka akun hasil registrasi baru (warga atau UMKM). A
 ```
 src/
   components/      Layout publik, app shell, modal, status badge, upload
-  context/         Auth, data aplikasi (localStorage), toast
+  context/         Auth (token JWT), data aplikasi (API backend), toast
+  lib/api.js       Helper fetch ke backend
   data/            Data contoh: pengajuan, laporan, berita, agenda, UMKM, APBDes, penduduk
   lib/             Format tanggal/rupiah, helper usaha, generator PDF surat
   pages/
@@ -89,14 +104,13 @@ src/
   styles/          Base, public, portal
 ```
 
-## Integrasi backend berikutnya
+## Integrasi backend
 
-Frontend saat ini memakai `DataContext` sebagai lapisan data tiruan. Saat backend NestJS dan Supabase siap, ganti aksi di `src/context/DataContext.jsx` dengan pemanggilan API (misalnya `fetch`/Axios) tanpa mengubah komponen halaman. Titik integrasi utama:
-
-- Autentikasi dan sesi: `src/context/AuthContext.jsx`.
-- Pengajuan surat, verifikasi, tanda tangan, aspirasi, UMKM, APBDes, konten, penduduk: `src/context/DataContext.jsx`.
-- Berkas saat ini hanya metadata di memori/localStorage; unggahan nyata perlu disambungkan ke Supabase Storage.
-- Generator PDF surat berjalan di klien (`src/lib/pdf.js`); dapat dipindahkan ke backend bila diperlukan.
+- `src/lib/api.js` — helper `fetch` ke backend, otomatis mengirim header `Authorization: Bearer <token>`. Alamat backend diatur lewat env `VITE_API_URL` (default `http://localhost:3000/api`).
+- `src/context/AuthContext.jsx` — login, register, cek sesi (`/auth/me`), update profil (`/auth/profile`). Token dan data user disimpan di `localStorage`.
+- `src/context/DataContext.jsx` — mengambil semua data lewat `GET /bootstrap` (sesuai role) atau `GET /public/bootstrap` (belum login), lalu setiap aksi (pengajuan, laporan, UMKM, APBDes, konten, penduduk, notifikasi) memanggil endpoint backend dan memuat ulang data.
+- Berkas pengajuan masih berupa metadata (nama, ukuran, tipe); unggahan file nyata belum ada.
+- Generator PDF surat berjalan di klien (`src/lib/pdf.js`).
 
 ## Deploy ke Vercel
 
@@ -105,6 +119,7 @@ Frontend saat ini memakai `DataContext` sebagai lapisan data tiruan. Saat backen
 3. Build command: `npm run build`.
 4. Output directory: `dist`.
 5. `vercel.json` sudah berisi rewrite SPA agar rute seperti `/berita/:slug` dan `/warga/pengajuan/:id` tidak 404 saat di-refresh.
+6. Set environment variable `VITE_API_URL` ke alamat backend yang sudah di-deploy.
 
 ## Catatan aset
 

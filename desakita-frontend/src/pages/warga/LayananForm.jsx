@@ -14,7 +14,6 @@ import FileUpload from '../../components/FileUpload'
 import { useAuth } from '../../context/AuthContext'
 import { useData } from '../../context/DataContext'
 import { useToast } from '../../context/ToastContext'
-import { letterTypes } from '../../data/mockData'
 
 const activeStatuses = ['Menunggu Verifikasi', 'Perlu Perbaikan', 'Terverifikasi']
 
@@ -26,8 +25,8 @@ export default function LayananForm() {
   const navigate = useNavigate()
 
   const type = useMemo(
-    () => letterTypes.find((item) => item.id === typeId && item.active),
-    [typeId],
+    () => db.letterTypes.find((item) => item.id === typeId && item.active),
+    [db.letterTypes, typeId],
   )
   const existingActive = db.requests.find(
     (item) =>
@@ -95,7 +94,7 @@ export default function LayananForm() {
     setError('')
   }
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
     setError('')
 
@@ -109,7 +108,7 @@ export default function LayananForm() {
     }
 
     setSubmitting(true)
-    const id = submitRequest({
+    const id = await submitRequest({
       letterType: type.id,
       applicantId: user.id,
       applicantName: user.name,
@@ -122,6 +121,7 @@ export default function LayananForm() {
       files: [files.ktp, files.kk, files.extra],
     })
     setSubmitting(false)
+    if (!id) return
     toast(`Pengajuan ${id} berhasil dikirim dan menunggu verifikasi.`)
     navigate(`/warga/pengajuan/${id}`, { state: { created: true } })
   }

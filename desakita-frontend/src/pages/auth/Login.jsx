@@ -15,11 +15,11 @@ export default function Login() {
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
     setError('')
     setSubmitting(true)
-    const result = login(email, password)
+    const result = await login(email, password)
     setSubmitting(false)
     if (!result.ok) {
       setError(result.message)

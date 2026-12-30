@@ -92,7 +92,7 @@ export default function PemerintahKontenEditor() {
     setError('')
   }
 
-  const save = (status) => {
+  const save = async (status) => {
     setError('')
     if (form.title.trim().length < 10) {
       setError('Judul berita minimal 10 karakter.')
@@ -106,7 +106,7 @@ export default function PemerintahKontenEditor() {
       setError('Isi berita minimal 80 karakter agar informasinya utuh.')
       return
     }
-    const id = saveNews({
+    const id = await saveNews({
       id: existing?.id,
       ...form,
       title: form.title.trim(),
@@ -115,6 +115,7 @@ export default function PemerintahKontenEditor() {
       status,
       date: `${form.date}T09:00:00+07:00`,
     })
+    if (!id) return
     toast(
       status === 'Terbit'
         ? 'Berita disimpan dan diterbitkan di halaman publik.'

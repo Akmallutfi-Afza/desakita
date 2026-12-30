@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { ArrowUpRight, Mail, MapPin, Menu, Phone, X } from 'lucide-react'
 import Logo from './Logo'
 import { useAuth, roleHome } from '../context/AuthContext'
-import { village } from '../data/mockData'
+import { useData } from '../context/DataContext'
 
 const links = [
   { to: '/', label: 'Beranda', end: true },
@@ -16,6 +16,8 @@ const links = [
 
 export default function PublicLayout() {
   const { user } = useAuth()
+  const { db } = useData()
+  const village = db.village
   const location = useLocation()
   const [open, setOpen] = useState(false)
   const transparent = location.pathname === '/'

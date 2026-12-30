@@ -1,106 +1,76 @@
-import { createContext, useCallback, useContext, useMemo, useState } from 'react'
-import { demoUsers } from '../data/mockData'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { api, clearSession, getToken, readUser, saveSession, saveUser } from '../lib/api'
 
 const AuthContext = createContext(null)
-const SESSION_KEY = 'desakita_session_v1'
-const ACCOUNTS_KEY = 'desakita_accounts_v1'
-
-const readAccounts = () => {
-  try {
-    const stored = JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || '[]')
-    return Array.isArray(stored) ? stored : []
-  } catch {
-    return []
-  }
-}
-
-const readSession = () => {
-  try {
-    return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null')
-  } catch {
-    return null
-  }
-}
-
-const stripPassword = (user) => {
-  if (!user) return null
-  const { password, ...safe } = user
-  return safe
-}
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(readSession)
+  const [user, setUser] = useState(readUser)
 
-  const login = useCallback((email, password) => {
-    const normalized = email.trim().toLowerCase()
-    const accounts = [...Object.values(demoUsers), ...readAccounts()]
-    const found = accounts.find(
-      (account) =>
-        account.email.toLowerCase() === normalized && account.password === password,
-    )
-
-    if (!found) {
-      return {
-        ok: false,
-        message: 'Email atau kata sandi tidak sesuai. Periksa kembali data Anda.',
-      }
+  // Cek ulang token ke backend waktu aplikasi dibuka
+  useEffect(() => {
+    if (!getToken()) return
+    let cancelled = false
+    api('/auth/me')
+      .then((me) => {
+        if (cancelled) return
+        setUser(me)
+        saveUser(me)
+      })
+      .catch((error) => {
+        if (cancelled || error.status !== 401) return
+        clearSession()
+        setUser(null)
+      })
+    return () => {
+      cancelled = true
     }
-
-    const safe = stripPassword(found)
-    localStorage.setItem(SESSION_KEY, JSON.stringify(safe))
-    setUser(safe)
-    return { ok: true, user: safe }
   }, [])
 
-  const register = useCallback((payload) => {
-    const normalized = payload.email.trim().toLowerCase()
-    const accounts = readAccounts()
-    const allEmails = [
-      ...Object.values(demoUsers).map((item) => item.email.toLowerCase()),
-      ...accounts.map((item) => item.email.toLowerCase()),
-    ]
-    if (allEmails.includes(normalized)) {
-      return { ok: false, message: 'Email sudah terdaftar. Silakan masuk.' }
+  const login = useCallback(async (email, password) => {
+    try {
+      const data = await api('/auth/login', {
+        method: 'POST',
+        body: { email, password },
+        auth: false,
+      })
+      saveSession(data.token, data.user)
+      setUser(data.user)
+      return { ok: true, user: data.user }
+    } catch (error) {
+      return { ok: false, message: error.message }
     }
+  }, [])
 
-    const account = {
-      ...payload,
-      id: `u-${Date.now()}`,
-      email: normalized,
-      joinedAt: new Date().toISOString(),
+  const register = useCallback(async (payload) => {
+    try {
+      const data = await api('/auth/register', {
+        method: 'POST',
+        body: payload,
+        auth: false,
+      })
+      saveSession(data.token, data.user)
+      setUser(data.user)
+      return { ok: true, user: data.user }
+    } catch (error) {
+      return { ok: false, message: error.message }
     }
-    const nextAccounts = [...accounts, account]
-    localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(nextAccounts))
-
-    const safe = stripPassword(account)
-    localStorage.setItem(SESSION_KEY, JSON.stringify(safe))
-    setUser(safe)
-    return { ok: true, user: safe }
   }, [])
 
   const logout = useCallback(() => {
-    localStorage.removeItem(SESSION_KEY)
+    clearSession()
     setUser(null)
   }, [])
 
-  const updateProfile = useCallback(
-    (patch) => {
-      setUser((current) => {
-        if (!current) return current
-        const next = { ...current, ...patch }
-        localStorage.setItem(SESSION_KEY, JSON.stringify(next))
-
-        const accounts = readAccounts()
-        const index = accounts.findIndex((item) => item.id === current.id)
-        if (index >= 0) {
-          accounts[index] = { ...accounts[index], ...patch }
-          localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts))
-        }
-        return next
-      })
-    },
-    [],
-  )
+  const updateProfile = useCallback(async (patch) => {
+    try {
+      const updated = await api('/auth/profile', { method: 'PATCH', body: patch })
+      setUser(updated)
+      saveUser(updated)
+      return { ok: true, user: updated }
+    } catch (error) {
+      return { ok: false, message: error.message }
+    }
+  }, [])
 
   const value = useMemo(
     () => ({ user, login, register, logout, updateProfile }),

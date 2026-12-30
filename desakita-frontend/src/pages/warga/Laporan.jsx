@@ -52,7 +52,7 @@ export default function Laporan() {
     [db.reports, user.id],
   )
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
     setError('')
     if (title.trim().length < 8) {
@@ -68,7 +68,7 @@ export default function Laporan() {
       return
     }
     setSubmitting(true)
-    const id = submitReport({
+    const id = await submitReport({
       title: title.trim(),
       category,
       location: location.trim(),
@@ -80,6 +80,7 @@ export default function Laporan() {
       attachments: attachment ? [attachment] : [],
     })
     setSubmitting(false)
+    if (!id) return
     toast(`Laporan ${id} berhasil dikirim dan menunggu disposisi Staf Desa.`)
     navigate(`/warga/laporan/${id}`, { state: { created: true } })
   }

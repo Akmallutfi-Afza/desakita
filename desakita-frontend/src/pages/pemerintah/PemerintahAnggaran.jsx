@@ -86,32 +86,36 @@ export default function PemerintahAnggaran() {
     )
   }
 
-  const handleSave = () => {
-    saveBudget(period, { pendapatan, belanja })
-    toast(`Draf APBDes ${period} berhasil disimpan.`)
+  const handleSave = async () => {
+    const saved = await saveBudget(period, { pendapatan, belanja })
+    if (saved) toast(`Draf APBDes ${period} berhasil disimpan.`)
   }
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (totalPendapatan <= 0 || totalBelanja <= 0) {
       toast('Lengkapi nilai anggaran pendapatan dan belanja terlebih dahulu.', 'error')
       return
     }
-    saveBudget(period, { pendapatan, belanja })
-    submitBudget(period)
-    toast(`APBDes ${period} diajukan kepada Kepala Desa untuk dipublikasikan.`)
+    const saved = await saveBudget(period, { pendapatan, belanja })
+    if (!saved) return
+    const submitted = await submitBudget(period)
+    if (submitted) {
+      toast(`APBDes ${period} diajukan kepada Kepala Desa untuk dipublikasikan.`)
+    }
   }
 
-  const handleApprove = () => {
-    decideBudget(period, true)
-    toast(`APBDes ${period} disetujui dan dipublikasikan.`)
+  const handleApprove = async () => {
+    const decided = await decideBudget(period, true)
+    if (decided) toast(`APBDes ${period} disetujui dan dipublikasikan.`)
   }
 
-  const handleReject = () => {
+  const handleReject = async () => {
     if (rejectNote.trim().length < 8) {
       setRejectError('Tuliskan catatan revisi minimal 8 karakter.')
       return
     }
-    decideBudget(period, false, rejectNote)
+    const decided = await decideBudget(period, false, rejectNote)
+    if (!decided) return
     setRejectOpen(false)
     setRejectNote('')
     setRejectError('')

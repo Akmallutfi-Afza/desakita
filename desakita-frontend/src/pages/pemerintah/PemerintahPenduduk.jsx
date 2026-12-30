@@ -10,7 +10,6 @@ import Modal from '../../components/Modal'
 import { useAuth } from '../../context/AuthContext'
 import { useData } from '../../context/DataContext'
 import { useToast } from '../../context/ToastContext'
-import { village } from '../../data/mockData'
 import { dateLong, number } from '../../lib/format'
 
 const initialForm = {
@@ -29,6 +28,7 @@ export default function PemerintahPenduduk() {
   const { user } = useAuth()
   const { db, addResident } = useData()
   const { toast } = useToast()
+  const village = db.village
   const [query, setQuery] = useState('')
   const [gender, setGender] = useState('Semua')
   const [open, setOpen] = useState(false)

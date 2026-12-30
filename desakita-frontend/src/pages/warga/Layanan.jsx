@@ -12,7 +12,6 @@ import {
 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useData } from '../../context/DataContext'
-import { letterTypes } from '../../data/mockData'
 
 const iconMap = { store: Store, home: Home, heart: HeartHandshake }
 const activeStatuses = ['Menunggu Verifikasi', 'Perlu Perbaikan', 'Terverifikasi']
@@ -20,6 +19,7 @@ const activeStatuses = ['Menunggu Verifikasi', 'Perlu Perbaikan', 'Terverifikasi
 export default function Layanan() {
   const { user } = useAuth()
   const { db } = useData()
+  const letterTypes = db.letterTypes
   const myRequests = db.requests.filter((item) => item.applicantId === user.id)
 
   return (
